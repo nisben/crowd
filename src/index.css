@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CROWDOS Design System — Futuristic command center.
+   Dark glassmorphism, neon glow, depth layering. All colors HSL. */
+
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 222 45% 4%;
+    --foreground: 160 30% 96%;
+
+    --card: 222 40% 7%;
+    --card-foreground: 160 30% 96%;
+
+    --popover: 222 45% 5%;
+    --popover-foreground: 160 30% 96%;
+
+    /* Neon palette */
+    --primary: 152 100% 50%;            /* neon green */
+    --primary-foreground: 222 45% 4%;
+    --primary-glow: 152 100% 60%;
+
+    --secondary: 200 100% 55%;          /* cyan */
+    --secondary-foreground: 222 45% 4%;
+
+    --accent: 48 100% 55%;              /* amber/yellow */
+    --accent-foreground: 222 45% 4%;
+
+    --warning: 32 100% 55%;
+    --danger: 0 95% 58%;
+    --danger-glow: 0 100% 65%;
+
+    --muted: 222 30% 12%;
+    --muted-foreground: 200 15% 65%;
+
+    --destructive: 0 95% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 50% 25% / 0.3;
+    --input: 222 30% 12%;
+    --ring: 152 100% 50%;
+
+    --radius: 1rem;
+
+    /* Glass surfaces */
+    --glass: 222 40% 8% / 0.55;
+    --glass-border: 200 80% 60% / 0.18;
+    --glass-strong: 222 40% 10% / 0.75;
+
+    /* Gradients */
+    --gradient-radial-bg: radial-gradient(ellipse at 20% 0%, hsl(200 100% 20% / 0.35), transparent 60%),
+                          radial-gradient(ellipse at 80% 100%, hsl(152 100% 25% / 0.25), transparent 55%),
+                          radial-gradient(ellipse at 50% 50%, hsl(222 50% 8%), hsl(222 60% 3%));
+    --gradient-emergency: radial-gradient(ellipse at 50% 50%, hsl(0 80% 18% / 0.6), hsl(222 60% 3%) 70%);
+    --gradient-neon: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-heat: linear-gradient(90deg, hsl(152 100% 50%), hsl(48 100% 55%), hsl(0 95% 58%));
+
+    /* Shadows / glow */
+    --shadow-neon: 0 0 30px hsl(var(--primary) / 0.45), 0 0 60px hsl(var(--primary) / 0.2);
+    --shadow-cyan: 0 0 25px hsl(var(--secondary) / 0.45);
+    --shadow-danger: 0 0 35px hsl(var(--danger) / 0.6), 0 0 70px hsl(var(--danger) / 0.3);
+    --shadow-glass: 0 8px 32px hsl(222 60% 0% / 0.5), inset 0 1px 0 hsl(200 80% 60% / 0.1);
+
+    /* Motion */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 222 45% 4%;
+    --sidebar-foreground: 160 30% 96%;
+    --sidebar-primary: 152 100% 50%;
+    --sidebar-primary-foreground: 222 45% 4%;
+    --sidebar-accent: 222 30% 12%;
+    --sidebar-accent-foreground: 160 30% 96%;
+    --sidebar-border: 200 50% 25% / 0.3;
+    --sidebar-ring: 152 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply text-foreground antialiased overflow-hidden;
+    background: var(--gradient-radial-bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    background-attachment: fixed;
+  }
+
+  body.emergency {
+    background: var(--gradient-emergency);
+  }
+
+  .font-display { font-family: 'Orbitron', sans-serif; letter-spacing: 0.04em; }
+  .font-mono-ui { font-family: 'JetBrains Mono', monospace; }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-strong {
+    background: hsl(var(--glass-strong));
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+  .neon-text {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 12px hsl(var(--primary) / 0.7), 0 0 24px hsl(var(--primary) / 0.35);
+  }
+  .neon-text-cyan {
+    color: hsl(var(--secondary));
+    text-shadow: 0 0 12px hsl(var(--secondary) / 0.7);
+  }
+  .neon-text-danger {
+    color: hsl(var(--danger));
+    text-shadow: 0 0 12px hsl(var(--danger) / 0.7), 0 0 24px hsl(var(--danger) / 0.35);
+  }
+  .neon-border {
+    border: 1px solid hsl(var(--primary) / 0.5);
+    box-shadow: 0 0 18px hsl(var(--primary) / 0.35), inset 0 0 12px hsl(var(--primary) / 0.08);
+  }
+  .scan-line {
+    background-image: repeating-linear-gradient(0deg, hsl(var(--primary) / 0.04) 0 1px, transparent 1px 3px);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--secondary) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--secondary) / 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .text-stroke-glow {
+    -webkit-text-stroke: 1px hsl(var(--primary) / 0.5);
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { scrollbar-width: none; }
+}
